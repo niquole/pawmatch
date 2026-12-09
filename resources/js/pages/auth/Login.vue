@@ -1,3 +1,4 @@
+
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
 import InputError from '@/components/InputError.vue';
@@ -13,8 +14,8 @@ import { request } from '@/routes/password';
 
 defineOptions({
     layout: {
-        title: 'Log in to your account',
-        description: 'Enter your email and password below to log in',
+        title: 'Καλώς ήρθες ξανά!',
+        description: 'Συνδέσου στον λογαριασμό σου στο PawMatch.',
     },
 });
 
@@ -25,7 +26,7 @@ defineProps<{
 </script>
 
 <template>
-    <Head title="Log in" />
+    <Head title="Σύνδεση" />
 
     <div
         v-if="status"
@@ -34,7 +35,6 @@ defineProps<{
         {{ status }}
     </div>
 
-
     <Form
         v-bind="store.form()"
         :reset-on-success="['password']"
@@ -42,8 +42,11 @@ defineProps<{
         class="flex flex-col gap-6"
     >
         <div class="grid gap-6">
+            <!-- Email -->
             <div class="grid gap-2">
-                <Label for="email">Email address</Label>
+                <Label for="email" class="font-semibold text-paw-slate">
+                    Email
+                </Label>
                 <Input
                     id="email"
                     type="email"
@@ -52,52 +55,70 @@ defineProps<{
                     v-focus
                     :tabindex="1"
                     autocomplete="email"
-                    placeholder="email@example.com"
+                    placeholder="hello@example.com"
+                    class="rounded-xl border-paw-beige bg-white focus-visible:ring-paw-pink"
                 />
                 <InputError :message="errors.email" />
             </div>
 
+            <!-- Password -->
             <div class="grid gap-2">
                 <div class="flex items-center justify-between">
-                    <Label for="password">Password</Label>
+                    <Label for="password" class="font-semibold text-paw-slate">
+                        Κωδικός πρόσβασης
+                    </Label>
+
                     <TextLink
                         v-if="canResetPassword"
                         :href="request()"
-                        class="text-sm"
+                        class="text-sm text-paw-slate underline decoration-paw-pink underline-offset-4"
                         :tabindex="5"
                     >
-                        Forgot your password?
+                        Ξέχασες τον κωδικό;
                     </TextLink>
                 </div>
+
                 <PasswordInput
                     id="password"
                     name="password"
                     required
                     :tabindex="2"
                     autocomplete="current-password"
-                    placeholder="Password"
+                    placeholder="Ο κωδικός σου"
                 />
                 <InputError :message="errors.password" />
             </div>
 
-            <div class="flex items-center justify-between">
-                <Label for="remember" class="flex items-center space-x-3">
+            <!-- Remember me -->
+            <div class="flex items-center">
+                <Label for="remember" class="flex items-center gap-3 text-paw-slate">
                     <Checkbox id="remember" name="remember" :tabindex="3" />
-                    <span>Remember me</span>
+                    <span>Να με θυμάσαι</span>
                 </Label>
             </div>
 
+            <!-- Submit -->
             <Button
                 type="submit"
-                class="mt-4 w-full"
+                class="mt-2 h-12 w-full rounded-xl bg-paw-pink font-semibold text-paw-slate shadow-sm transition-all hover:bg-paw-pink/80 hover:shadow-md"
                 :tabindex="4"
                 :disabled="processing"
                 data-test="login-button"
             >
                 <Spinner v-if="processing" />
-                Log in
+                <span v-else>Σύνδεση</span>
             </Button>
         </div>
 
+        <!-- Register link -->
+        <div class="text-center text-sm text-paw-slate">
+            Δεν έχεις λογαριασμό;
+            <TextLink
+                href="/register"
+                class="font-bold text-paw-slate underline decoration-paw-pink decoration-2 underline-offset-4"
+            >
+                Εγγραφή
+            </TextLink>
+        </div>
     </Form>
 </template>
